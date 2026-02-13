@@ -3,7 +3,7 @@ from langchain_openai import ChatOpenAI
 from tools import StockPriceTool, CompanyNewsTool, ChartGenerationTool
 import os
 
-# Настройка LLM
+#настройка LLM
 my_llm = ChatOpenAI(
     model="gpt-4o-mini",
     api_key=os.environ.get("OPENAI_API_KEY")

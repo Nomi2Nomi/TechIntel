@@ -6,12 +6,12 @@ import matplotlib.pyplot as plt
 from duckduckgo_search import DDGS
 
 
-# Описываем входные данные
+# describing incoming data
 class TickerInput(BaseModel):
     ticker: str = Field(description="The stock ticker symbol, e.g. NVDA or AAPL")
 
 
-# Инструмент 1
+#tool n.1
 class StockPriceTool(BaseTool):
     name: str = "Get Stock History"
     description: str = "Useful to get stock price history for the last month. Input: Ticker symbol."
@@ -28,7 +28,7 @@ class StockPriceTool(BaseTool):
             return f"Error fetching stock data: {str(e)}"
 
 
-# Инструмент 2
+#tool n.2
 class CompanyNewsTool(BaseTool):
     name: str = "Get Company News"
     description: str = "Searches the internet for the latest news about a company. Input: Ticker symbol."
@@ -36,7 +36,7 @@ class CompanyNewsTool(BaseTool):
 
     def _run(self, ticker: str) -> str:
         try:
-            # Используем DuckDuckGo для поиска свежих новостей
+            # we use DuckDuckGo for actual data
             results = DDGS().text(keywords=f"{ticker} stock news", max_results=5)
 
             if not results:
@@ -46,7 +46,7 @@ class CompanyNewsTool(BaseTool):
             for r in results:
                 title = r.get('title', 'No Title')
                 link = r.get('href', 'No Link')
-                snippet = r.get('body', '')  # Краткое содержание
+                snippet = r.get('body', '')  # brief desc
                 news_list.append(f"Title: {title}\nSummary: {snippet}\nLink: {link}\n---")
 
             return "\n".join(news_list)
@@ -55,7 +55,7 @@ class CompanyNewsTool(BaseTool):
             return f"Error searching for news: {str(e)}"
 
 
-# Инструмент 3 (Для визуализации)
+#tool n.3 for visualization
 class ChartGenerationTool(BaseTool):
     name: str = "Generate Price Chart"
     description: str = "Generates a line chart of stock prices and saves it as 'chart.png'. Input: Ticker symbol."
