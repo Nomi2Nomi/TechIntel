@@ -1,0 +1,7 @@
+crewai==1.6.1
+duckduckgo-search==8.1.1
+langchain-openai==1.1.0
+matplotlib==3.10.7
+pydantic==2.12.5
+python-dotenv==1.2.1
+yfinance==0.2.66
